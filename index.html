@@ -14,15 +14,16 @@ body{margin:0;background:#123c5a;color:#fff8e6;font:500 17px/1.55 Nunito,system-
 main{position:relative;min-height:100%;overflow:hidden;background:linear-gradient(#0c2b4b,#2b6a86 62%,#e9f3f5 62%)}
 #szene{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 h1{white-space:nowrap;position:absolute;z-index:2;top:max(16px,3vh);left:0;right:0;margin:0;padding:0 16px;text-align:center;font:700 clamp(24px,8.6vw,52px)/1.05 "Mountains of Christmas",Georgia,serif;transition:opacity .5s}
-#geschenk{cursor:pointer;outline:none}
-#geschenk:focus-visible .paket{stroke:#fff;stroke-width:5}
+#geschenk,#klein{cursor:pointer;outline:none}
+#klein .wackel{animation-delay:-1.2s}
+#geschenk:focus-visible .paket,#klein:focus-visible .paket{stroke:#fff;stroke-width:5}
 .wackel{animation:wackel 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 #deckel{transform-box:fill-box;transform-origin:100% 100%;transition:transform .8s cubic-bezier(.2,.9,.3,1)}
 #figur{visibility:hidden;transform:translate(200px,585px) scale(.2)}
 .funke{animation:funkel 2.6s ease-in-out infinite}
 .flocke{animation:fall linear infinite}
 #hinweis{transition:opacity .3s}
-.auf .wackel{animation:none}
+.auf #geschenk .wackel,.auf2 #klein .wackel{animation:none}
 .auf #deckel{transform:translate(70px,20px) rotate(68deg)}
 .auf #figur{visibility:visible;animation:sprung 1.5s cubic-bezier(.3,.7,.3,1) forwards}
 .auf #hinweis{opacity:0}
@@ -31,13 +32,26 @@ h1{white-space:nowrap;position:absolute;z-index:2;top:max(16px,3vh);left:0;right
 .auf .konf{visibility:visible;animation:konf 1.5s ease-out forwards}
 #karte{position:absolute;z-index:3;left:50%;bottom:max(16px,2.5vh);width:min(calc(100% - 32px),460px);transform:translate(-50%,24px);opacity:0;visibility:hidden;background:#fffdf6;color:#2b2320;border-radius:18px;padding:20px 22px 22px;transition:opacity .6s 1.3s,transform .6s 1.3s,visibility 0s 1.3s}
 .auf #karte{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#deckel2{transform-box:fill-box;transform-origin:0 100%;transition:transform .8s cubic-bezier(.2,.9,.3,1)}
+.auf2 #deckel2{transform:translate(-22px,26px) rotate(-70deg)}
+#herz{visibility:hidden;transform:translate(66px,655px) scale(.1)}
+.auf2 #herz{visibility:visible;animation:herz 1.4s cubic-bezier(.3,.7,.3,1) forwards}
+.herzchen{visibility:hidden}
+.auf2 .herzchen{visibility:visible;animation:schweben 3.4s ease-out var(--d) both}
+.auf.zu #karte{opacity:0;visibility:hidden;transform:translate(-50%,24px)}
+.schnell #karte{transition-delay:0s}
+.auf.zu #hinweis{opacity:1}
 #karte p{margin:0 0 10px}
+#zurueck{display:block;width:100%;min-height:44px;margin-top:8px;border:0;background:none;color:#8a1c16;font:700 16px Nunito,system-ui,sans-serif;cursor:pointer}
+#zurueck:focus-visible{outline:3px solid #123c5a;outline-offset:-3px;border-radius:12px}
 #karte a{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:16px;border-radius:12px;background:#b3261e;color:#fff;font-weight:700;text-decoration:none}
 #karte a:focus-visible{outline:3px solid #123c5a;outline-offset:3px}
 @keyframes wackel{0%,60%,100%{transform:rotate(0)}68%,84%{transform:rotate(-4deg)}76%,92%{transform:rotate(4deg)}}
 @keyframes funkel{50%{opacity:.35}}
 @keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(900px)}}
 @keyframes sprung{0%{transform:translate(200px,585px) scale(.2)}45%{transform:translate(200px,250px) scale(1.25) rotate(-12deg)}70%{transform:translate(200px,355px) scale(1.12) rotate(6deg)}85%{transform:translate(200px,325px) scale(1.15)}100%{transform:translate(200px,310px) scale(1.15)}}
+@keyframes herz{0%{transform:translate(66px,655px) scale(.1)}50%{transform:translate(66px,545px) scale(1.7)}75%{transform:translate(66px,578px) scale(1.35)}100%{transform:translate(66px,570px) scale(1.5)}}
+@keyframes schweben{from{transform:translate(66px,640px) scale(.3)}to{transform:translate(var(--x),var(--y)) scale(var(--g));opacity:0}}
 @keyframes winken{from{transform:rotate(0)}to{transform:rotate(-28deg)}}
 @keyframes konf{from{transform:translate(200px,570px)}to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,.auf *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}.flocke{display:none}}
@@ -86,13 +100,24 @@ h1{white-space:nowrap;position:absolute;z-index:2;top:max(16px,3vh);left:0;right
 <g id="deckel"><rect x="132" y="590" width="136" height="26" rx="5" fill="#db3d33"/><path d="M188 590H212V616H188Z" fill="#ffd75e"/>
 <path d="M200 590C170 592 150 574 160 560C172 546 194 566 200 590C206 566 228 546 240 560C250 574 230 592 200 590Z" fill="#f4c542"/><circle cx="200" cy="587" r="8" fill="#d9a520"/></g>
 </g>
-<g id="hinweis"><rect x="112" y="704" width="176" height="38" rx="19" fill="#123c5a"/><text x="200" y="729" text-anchor="middle" fill="#fff8e6" font-size="17" font-weight="700">Tipp aufs Geschenk</text></g>
+<g id="hinweis"><rect x="112" y="704" width="176" height="38" rx="19" fill="#123c5a"/><text id="hinweistext" x="200" y="729" text-anchor="middle" fill="#fff8e6" font-size="17" font-weight="700">Tipp aufs Geschenk</text></g>
 </g>
+<g id="klein" role="button" tabindex="0" aria-label="Kleines Geschenk öffnen">
+<rect x="20" y="604" width="92" height="98" fill="transparent"/>
+<g class="wackel">
+<ellipse cx="68" cy="690" rx="40" ry="6" fill="#8fb6c5"/>
+<path d="M36 646H96V660H36Z" fill="#0d4a5c"/>
+<path id="herz" d="M0 14C-22 -2 -14 -18 -4 -15Q-1 -14 0 -9Q1 -14 4 -15C14 -18 22 -2 0 14Z" fill="#e5473c"/>
+<path class="paket" d="M36 652H96V686Q96 690 92 690H40Q36 690 36 686Z" fill="#1c8aa3"/><path d="M78 652H96V686Q96 690 92 690H78Z" fill="#136b80"/><path d="M60 652H72V690H60Z" fill="#fff3cf"/>
+<g id="deckel2"><rect x="31" y="638" width="70" height="16" rx="4" fill="#2ba3bd"/><path d="M60 638H72V654H60Z" fill="#fffaf0"/><path d="M66 638C50 640 38 630 44 622C51 614 63 625 66 638C69 625 81 614 88 622C94 630 82 640 66 638Z" fill="#fff3cf"/><circle cx="66" cy="636" r="5" fill="#e6cf95"/></g>
+</g></g>
+<g id="herzen" pointer-events="none"></g>
 <g id="flocken" fill="#fff" pointer-events="none"></g>
 </svg>
 <section id="karte" aria-live="polite">
 <p>Liebe Michi, ich wünsche dir frohe Weihnachten und ein effizientes neues Jahr 2027 mit Claude! Ich freue mich schon darauf, zusammen mit dir neue Use Cases zu erkunden und in die Welt der KI abzutauchen. Ich liebe dich! Dein Marius</p>
 <a href="https://claude.ai" target="_blank" rel="noopener">Weiter zu claude.ai</a>
+<button id="zurueck" type="button">Zurück zum Baum</button>
 </section>
 </main>
 <script>
@@ -104,9 +129,15 @@ const f=['#e5473c','#ffd75e','#7fd1e0','#f7f1e3'];
 $('kugeln').innerHTML=[[178,222],[232,250],[150,296],[206,300],[248,330],[122,362],[176,400],[236,398],[286,372],[110,440],[158,470],[214,452],[268,446],[84,508],[140,522],[204,524],[262,514],[318,500]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="10" fill="${f[i%4]}"/><circle class="funke" style="animation-delay:${-i*.37}s" cx="${x-3}" cy="${y-3}" r="3" fill="#fff"/>`).join('');
 $('flocken').innerHTML=n(46,()=>`<circle class="flocke" cx="${r(-300,700)}" cy="-10" r="${r(1.5,4)}" opacity="${r(.5,.95)}" style="animation-duration:${r(8,18)}s;animation-delay:${-r(0,18)}s"/>`);
 $('konfetti').innerHTML=n(34,i=>`<rect class="konf" width="9" height="6" fill="${f[i%4]}" style="--x:${r(-10,410)}px;--y:${r(160,560)}px"/>`);
-const auf=()=>{if($('buehne').classList.contains('auf'))return;$('buehne').classList.add('auf');$('geschenk').setAttribute('aria-label','Geöffnetes Geschenk')};
-$('geschenk').addEventListener('click',auf);
-$('geschenk').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auf()}});
+$('herzen').innerHTML=n(16,i=>`<path class="herzchen" d="M0 14C-22 -2 -14 -18 -4 -15Q-1 -14 0 -9Q1 -14 4 -15C14 -18 22 -2 0 14Z" fill="${['#e5473c','#ff8fa3','#ffd75e'][i%3]}" style="--x:${r(10,300)}px;--y:${r(120,430)}px;--g:${r(.6,1.3)};--d:${r(.2,1.4)}s"/>`);
+const k=$('buehne').classList;
+const auf=()=>{k.remove('zu');k.add('auf');$('geschenk').setAttribute('aria-label','Weihnachtsgruß lesen')};
+const auf2=()=>{k.add('auf2');$('klein').setAttribute('aria-label','Geöffnetes kleines Geschenk mit einem Herz')};
+$('zurueck').addEventListener('click',()=>{k.add('zu','schnell');$('hinweistext').textContent='Gruß nochmal lesen';$('klein').focus({preventScroll:true})});
+for(const [i,f] of [['geschenk',auf],['klein',auf2]]){
+$(i).addEventListener('click',f);
+$(i).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
+}
 }
 </script>
 </body>
