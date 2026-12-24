@@ -14,16 +14,16 @@ body{margin:0;background:#123c5a;color:#fff8e6;font:500 17px/1.55 Nunito,system-
 main{position:relative;min-height:100%;overflow:hidden;background:linear-gradient(#0c2b4b,#2b6a86 62%,#e9f3f5 62%)}
 #szene{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 h1{white-space:nowrap;position:absolute;z-index:2;top:max(16px,3vh);left:0;right:0;margin:0;padding:0 16px;text-align:center;font:700 clamp(24px,8.6vw,52px)/1.05 "Mountains of Christmas",Georgia,serif;transition:opacity .5s}
-#geschenk,#klein,#kurs,#foto{cursor:pointer;outline:none}
+#geschenk,#klein,#kurs,#foto,#gluck{cursor:pointer;outline:none}
 #klein .wackel{animation-delay:-1.2s}
-#geschenk:focus-visible .paket,#klein:focus-visible .paket,#kurs:focus-visible .paket,#foto:focus-visible .paket{stroke:#fff;stroke-width:5}
+#geschenk:focus-visible .paket,#klein:focus-visible .paket,#kurs:focus-visible .paket,#foto:focus-visible .paket,#gluck:focus-visible .paket{stroke:#fff;stroke-width:5}
 .wackel{animation:wackel 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 #deckel{transform-box:fill-box;transform-origin:100% 100%;transition:transform .8s cubic-bezier(.2,.9,.3,1)}
 #figur{visibility:hidden;transform:translate(200px,585px) scale(.2)}
 .funke{animation:funkel 2.6s ease-in-out infinite}
 .flocke{animation:fall linear infinite}
 #hinweis{transition:opacity .3s}
-.auf #geschenk .wackel,.auf2 #klein .wackel,.auf3 #kurs .wackel,.auf4 #foto .wackel{animation:none}
+.auf #geschenk .wackel,.auf2 #klein .wackel,.auf3 #kurs .wackel,.auf4 #foto .wackel,.auf5 #gluck .wackel{animation:none}
 #kurs .wackel{animation-delay:-.6s}
 .auf #deckel{transform:translate(70px,20px) rotate(68deg)}
 .auf #figur{visibility:visible;animation:sprung 1.5s cubic-bezier(.3,.7,.3,1) forwards}
@@ -31,7 +31,7 @@ h1{white-space:nowrap;position:absolute;z-index:2;top:max(16px,3vh);left:0;right
 .auf #arm{animation:winken .5s ease-in-out 1.4s 6 alternate;transform-origin:38px -4px}
 .konf{visibility:hidden}
 .auf .konf{visibility:visible;animation:konf 1.5s ease-out forwards}
-#karte,#karte2,#karte3{position:absolute;z-index:3;left:50%;bottom:max(16px,2.5vh);width:min(calc(100% - 32px),460px);transform:translate(-50%,24px);opacity:0;visibility:hidden;background:#fffdf6;color:#2b2320;border-radius:18px;padding:20px 22px 22px;transition:opacity .6s 1.3s,transform .6s 1.3s,visibility 0s 1.3s}
+#karte,#karte2,#karte3,#karte4{position:absolute;z-index:3;left:50%;bottom:max(16px,2.5vh);width:min(calc(100% - 32px),460px);transform:translate(-50%,24px);opacity:0;visibility:hidden;background:#fffdf6;color:#2b2320;border-radius:18px;padding:20px 22px 22px;transition:opacity .6s 1.3s,transform .6s 1.3s,visibility 0s 1.3s}
 .auf #karte{opacity:1;visibility:visible;transform:translate(-50%,0)}
 #deckel2{transform-box:fill-box;transform-origin:0 100%;transition:transform .8s cubic-bezier(.2,.9,.3,1)}
 .auf2 #deckel2{transform:translate(-22px,26px) rotate(-70deg)}
@@ -40,6 +40,18 @@ h1{white-space:nowrap;position:absolute;z-index:2;top:max(16px,3vh);left:0;right
 .herzchen{visibility:hidden}
 .auf2 .herzchen{visibility:visible;animation:schweben 3.4s ease-out var(--d) both}
 #foto .wackel{animation-delay:-1.8s}
+#deckel5{transform-box:fill-box;transform-origin:100% 100%;transition:transform .8s cubic-bezier(.2,.9,.3,1)}
+.auf5 #deckel5{transform:translate(12px,28px) rotate(70deg)}
+#minirad{visibility:hidden;transform:translate(66px,655px) scale(.1)}
+.auf5 #minirad{visibility:visible;animation:minirad 1.2s cubic-bezier(.3,.7,.3,1) forwards}
+.offen5 #karte4{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#karte4{text-align:center}
+#radfeld{display:block;width:min(100%,270px,42vh);margin:0 auto 12px}
+#rad{transform-origin:130px 136px;transition:transform 4s cubic-bezier(.12,.75,.12,1)}
+#gewinn{min-height:28px;font-weight:700;font-size:19px}
+#drehen{width:100%;min-height:50px;border:0;border-radius:12px;background:#b3261e;color:#fff;font:700 17px Nunito,system-ui,sans-serif;cursor:pointer}
+#drehen:disabled{background:#a3837d;cursor:default}
+#drehen:focus-visible{outline:3px solid #123c5a;outline-offset:3px}
 #deckel4{transform-box:fill-box;transform-origin:0 100%;transition:transform .8s cubic-bezier(.2,.9,.3,1)}
 .auf4 #deckel4{transform:translate(-20px,28px) rotate(-70deg)}
 #bild{visibility:hidden;transform:translate(66px,655px) scale(.1)}
@@ -51,11 +63,11 @@ h1{white-space:nowrap;position:absolute;z-index:2;top:max(16px,3vh);left:0;right
 #hut{visibility:hidden;transform:translate(332px,668px) scale(.1)}
 .auf3 #hut{visibility:visible;animation:hut 1.2s cubic-bezier(.3,.7,.3,1) forwards}
 .offen3 #karte2{opacity:1;visibility:visible;transform:translate(-50%,0)}
-#karte2,#karte3{transition:opacity .5s .9s,transform .5s .9s,visibility 0s .9s}
+#karte2,#karte3,#karte4{transition:opacity .5s .9s,transform .5s .9s,visibility 0s .9s}
 .auf.zu #karte{opacity:0;visibility:hidden;transform:translate(-50%,24px)}
 .schnell #karte{transition-delay:0s}
 .auf.zu #hinweis{opacity:1}
-#karte p,#karte2 p,#karte3 p{margin:0 0 10px}
+#karte p,#karte2 p,#karte3 p,#karte4 p{margin:0 0 10px}
 .zurueck{display:block;width:100%;min-height:44px;margin-top:8px;border:0;background:none;color:#8a1c16;font:700 16px Nunito,system-ui,sans-serif;cursor:pointer}
 .zurueck:focus-visible{outline:3px solid #123c5a;outline-offset:-3px;border-radius:12px}
 #karte a,#karte2 a{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:16px;border-radius:12px;background:#b3261e;color:#fff;font-weight:700;text-decoration:none}
@@ -64,6 +76,8 @@ h1{white-space:nowrap;position:absolute;z-index:2;top:max(16px,3vh);left:0;right
 @keyframes funkel{50%{opacity:.35}}
 @keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(900px)}}
 @keyframes sprung{0%{transform:translate(200px,585px) scale(.2)}45%{transform:translate(200px,250px) scale(1.25) rotate(-12deg)}70%{transform:translate(200px,355px) scale(1.12) rotate(6deg)}85%{transform:translate(200px,325px) scale(1.15)}100%{transform:translate(200px,310px) scale(1.15)}}
+#figur,#herz,#hut,#bild,#minirad{pointer-events:none}
+@keyframes minirad{0%{transform:translate(66px,655px) scale(.1)}50%{transform:translate(40px,600px) scale(1.4) rotate(-200deg)}100%{transform:translate(4px,671px) scale(.95) rotate(-400deg)}}
 @keyframes bild{0%{transform:translate(66px,655px) scale(.1)}50%{transform:translate(66px,570px) scale(1.5) rotate(14deg)}100%{transform:translate(66px,606px) scale(1.1) rotate(-6deg)}}
 @keyframes hut{0%{transform:translate(332px,668px) scale(.1)}50%{transform:translate(332px,570px) scale(1.5) rotate(-14deg)}100%{transform:translate(332px,606px) scale(1.2)}}
 @keyframes herz{0%{transform:translate(66px,655px) scale(.1)}50%{transform:translate(66px,545px) scale(1.7)}75%{transform:translate(66px,578px) scale(1.35)}100%{transform:translate(66px,570px) scale(1.5)}}
@@ -145,6 +159,15 @@ h1{white-space:nowrap;position:absolute;z-index:2;top:max(16px,3vh);left:0;right
 <path class="paket" d="M36 652H96V686Q96 690 92 690H40Q36 690 36 686Z" fill="#8e3b86"/><path d="M78 652H96V686Q96 690 92 690H78Z" fill="#6d2a67"/><path d="M60 652H72V690H60Z" fill="#ffd75e"/>
 <g id="deckel4"><rect x="31" y="638" width="70" height="16" rx="4" fill="#a94fa0"/><path d="M60 638H72V654H60Z" fill="#ffe28a"/><path d="M66 638C50 640 38 630 44 622C51 614 63 625 66 638C69 625 81 614 88 622C94 630 82 640 66 638Z" fill="#ffd75e"/><circle cx="66" cy="636" r="5" fill="#d9a520"/></g>
 </g></g></g>
+<g id="gluck" role="button" tabindex="0" aria-label="Geschenk mit Glücksrad öffnen"><g transform="translate(266 97)">
+<rect x="20" y="617" width="92" height="85" fill="transparent"/>
+<g class="wackel">
+<ellipse cx="68" cy="690" rx="40" ry="6" fill="#8fb6c5"/>
+<path d="M36 646H96V660H36Z" fill="#0f3d27"/>
+<g id="minirad"><circle r="22" fill="#fff"/><path d="M0 0V-19A19 19 0 0 1 16.5 9.5Z" fill="#c62f27"/><path d="M0 0L16.5 9.5A19 19 0 0 1 -16.5 9.5Z" fill="#f4c542"/><path d="M0 0L-16.5 9.5A19 19 0 0 1 0 -19Z" fill="#1c8aa3"/><circle r="5" fill="#fff"/></g>
+<path class="paket" d="M36 652H96V686Q96 690 92 690H40Q36 690 36 686Z" fill="#2e9460"/><path d="M78 652H96V686Q96 690 92 690H78Z" fill="#1f7148"/><path d="M60 652H72V690H60Z" fill="#fffaf0"/>
+<g id="deckel5"><rect x="31" y="638" width="70" height="16" rx="4" fill="#3bad73"/><path d="M60 638H72V654H60Z" fill="#fff"/><path d="M66 638C50 640 38 630 44 622C51 614 63 625 66 638C69 625 81 614 88 622C94 630 82 640 66 638Z" fill="#fffaf0"/><circle cx="66" cy="636" r="5" fill="#d8cfbd"/></g>
+</g></g></g>
 <g id="herzen" pointer-events="none"></g>
 <g id="flocken" fill="#fff" pointer-events="none"></g>
 </svg>
@@ -163,6 +186,13 @@ h1{white-space:nowrap;position:absolute;z-index:2;top:max(16px,3vh);left:0;right
 <p>Ich freue mich auf viele weitere schöne Momente wie diesen mit dir in 2027! Danke, dass du da bist! ❤️</p>
 <button id="zurueck3" class="zurueck" type="button">Zurück zum Baum</button>
 </section>
+<section id="karte4">
+<p>Dreh am Glücksrad für 2027!</p>
+<svg id="radfeld" viewBox="0 0 260 266" role="img" aria-label="Glücksrad mit Sauna-Abend, Film-Abend und Dinner zu zweit"><circle cx="130" cy="136" r="128" fill="#7d1a15"/><g id="rad"></g><circle cx="130" cy="136" r="15" fill="#fffdf6"/><path d="M130 23L118 1H142Z" fill="#2b2320" stroke="#fffdf6" stroke-width="3" stroke-linejoin="round"/></svg>
+<p id="gewinn" aria-live="polite"></p>
+<button id="drehen" type="button">Drehen</button>
+<button id="zurueck4" class="zurueck" type="button">Zurück zum Baum</button>
+</section>
 </main>
 <script>
 {
@@ -175,16 +205,24 @@ $('flocken').innerHTML=n(46,()=>`<circle class="flocke" cx="${r(-300,700)}" cy="
 $('konfetti').innerHTML=n(34,i=>`<rect class="konf" width="9" height="6" fill="${f[i%4]}" style="--x:${r(-10,410)}px;--y:${r(160,560)}px"/>`);
 $('herzen').innerHTML=n(16,i=>`<path class="herzchen" d="M0 14C-22 -2 -14 -18 -4 -15Q-1 -14 0 -9Q1 -14 4 -15C14 -18 22 -2 0 14Z" fill="${['#e5473c','#ff8fa3','#ffd75e'][i%3]}" style="--x:${r(10,300)}px;--y:${r(120,430)}px;--g:${r(.6,1.3)};--d:${r(.2,1.4)}s"/>`);
 const k=$('buehne').classList;
-const auf=()=>{k.remove('zu','offen3','offen4');k.add('auf');$('geschenk').setAttribute('aria-label','Weihnachtsgruß lesen')};
+const auf=()=>{k.remove('zu','offen3','offen4','offen5');k.add('auf');$('geschenk').setAttribute('aria-label','Weihnachtsgruß lesen')};
 const auf2=()=>{k.add('auf2');$('klein').setAttribute('aria-label','Geöffnetes kleines Geschenk mit einem Herz')};
 const zeige=(nr,id,name)=>()=>{
 if(k.contains('auf')){k.add('zu','schnell');$('hinweistext').textContent='Gruß nochmal lesen'}
-k.remove('offen3','offen4');k.add('auf'+nr,'offen'+nr);$(id).setAttribute('aria-label',name)};
-const auf3=zeige(3,'kurs','Kurs nochmal ansehen'),auf4=zeige(4,'foto','Foto nochmal ansehen');
-for(const [z,nr,karte,id] of [['zurueck2',3,'karte2','kurs'],['zurueck3',4,'karte3','foto']])
+k.remove('offen3','offen4','offen5');k.add('auf'+nr,'offen'+nr);$(id).setAttribute('aria-label',name)};
+const auf3=zeige(3,'kurs','Kurs nochmal ansehen'),auf4=zeige(4,'foto','Foto nochmal ansehen'),auf5=zeige(5,'gluck','Glücksrad nochmal öffnen');
+for(const [z,nr,karte,id] of [['zurueck2',3,'karte2','kurs'],['zurueck3',4,'karte3','foto'],['zurueck4',5,'karte4','gluck']])
 $(z).addEventListener('click',()=>{k.remove('offen'+nr);$(karte).style.transitionDelay='0s';$(id).focus({preventScroll:true})});
+const preise=['Sauna-Abend','Film-Abend','Dinner zu zweit'],farben=[['#c62f27','#fff'],['#f4c542','#2b2320'],['#136b80','#fff']];
+$('rad').innerHTML=n(6,i=>`<g transform="rotate(${i*60} 130 136)"><path d="M130 136L70 32.1A120 120 0 0 1 190 32.1Z" fill="${farben[i%3][0]}" stroke="#fffdf6" stroke-width="2"/><text transform="translate(126 25) rotate(90)" x="1" fill="${farben[i%3][1]}" font-size="12" font-weight="700" dy="0">${preise[i%3]}</text></g>`);
+let winkel=0;
+$('drehen').addEventListener('click',()=>{
+const i=Math.floor(Math.random()*6),ziel=(360-i*60+r(-21,21)+360)%360;
+winkel+=1800+(ziel-winkel%360+360)%360;
+$('drehen').disabled=true;$('gewinn').textContent='';$('rad').style.transform=`rotate(${winkel}deg)`;
+setTimeout(()=>{$('gewinn').textContent=preise[i%3]+'!';$('drehen').disabled=false;$('drehen').textContent='Nochmal drehen'},matchMedia('(prefers-reduced-motion:reduce)').matches?50:4100)});
 $('zurueck').addEventListener('click',()=>{k.add('zu','schnell');$('hinweistext').textContent='Gruß nochmal lesen';$('klein').focus({preventScroll:true})});
-for(const [i,f] of [['geschenk',auf],['klein',auf2],['kurs',auf3],['foto',auf4]]){
+for(const [i,f] of [['geschenk',auf],['klein',auf2],['kurs',auf3],['foto',auf4],['gluck',auf5]]){
 $(i).addEventListener('click',f);
 $(i).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
 }
